@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Results | ResumeAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="{{ url_for('index') }}" class="logo">
+                Resume<span>AI</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="{{ url_for('index') }}">
+                    Analyzer
+                </a>
+
+                <a href="{{ url_for('history') }}">
+                    History
+                </a>
+
+                                <button type="button"
+                        class="theme-toggle"
+                        id="theme-toggle"
+                        aria-label="Enable dark mode">
+
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text">Dark</span>
+
+                </button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="results-main">
+
+        <!-- Results Header -->
+        <section class="results-header">
+
+            <p class="hero-label">
+                ANALYSIS COMPLETE
+            </p>
+
+            <h1>Your résumé match results</h1>
+
+            <p>
+                Results for <strong>{{ job_title }}</strong>
+                using <strong>{{ resume_name }}</strong>
+            </p>
+
+        </section>
+
+
+        <!-- Main Score Section -->
+        <section class="score-section">
+
+            <div class="score-card">
+
+                <div class="score-circle"
+                     style="--score: {{ match_score }};">
+
+                    <div class="score-inner">
+
+                        <span class="score-value">
+                            {{ match_score|round|int }}%
+                        </span>
+
+                        <span class="score-label">
+                            Overall match
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="score-information">
+
+                    {% if match_score >= 70 %}
+
+                        <span class="result-badge strong-match">
+                            Strong match
+                        </span>
+
+                        <h2>Your résumé matches this role well.</h2>
+
+                        <p>
+                            Your résumé contains many of the skills and
+                            keywords mentioned in the job description.
+                            Review the suggestions before applying.
+                        </p>
+
+                    {% elif match_score >= 40 %}
+
+                        <span class="result-badge moderate-match">
+                            Moderate match
+                        </span>
+
+                        <h2>Your résumé has a reasonable match.</h2>
+
+                        <p>
+                            You meet some of the job requirements, but
+                            tailoring your résumé could improve your chances.
+                        </p>
+
+                    {% else %}
+
+                        <span class="result-badge low-match">
+                            Low match
+                        </span>
+
+                        <h2>Your résumé needs more tailoring.</h2>
+
+                        <p>
+                            Several important keywords or skills from the
+                            job description are not present in your résumé.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Score Breakdown -->
+            <div class="breakdown-card">
+
+                <h2>Analysis summary</h2>
+
+                <div class="summary-item">
+
+                    <div>
+                        <span>Text similarity</span>
+
+                        <small>
+                            Similarity between résumé and job description
+                        </small>
+                    </div>
+
+                    <strong>
+                        {{ text_similarity|round|int }}%
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <div>
+                        <span>Matched skills</span>
+
+                        <small>
+                            Required skills found in your résumé
+                        </small>
+                    </div>
+
+                    <strong>
+                        {{ matched_skills|length }}
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <div>
+                        <span>Missing skills</span>
+
+                        <small>
+                            Required skills not detected in your résumé
+                        </small>
+                    </div>
+
+                    <strong>
+                        {{ missing_skills|length }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Skill Comparison -->
+        <section class="skills-results">
+
+            <!-- Matched Skills -->
+            <article class="result-card matched-card">
+
+                <div class="result-card-heading">
+
+                    <div class="result-icon matched-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <h2>Matched skills</h2>
+
+                        <p>
+                            Skills found in both your résumé and the job.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="skill-tags">
+
+                    {% if matched_skills %}
+
+                        {% for skill in matched_skills %}
+
+                            <span class="skill-tag matched-skill">
+                                {{ skill }}
+                            </span>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p class="empty-message">
+                            No matching skills were detected.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+
+            <!-- Missing Skills -->
+            <article class="result-card missing-card">
+
+                <div class="result-card-heading">
+
+                    <div class="result-icon missing-icon">
+                        !
+                    </div>
+
+                    <div>
+                        <h2>Missing skills</h2>
+
+                        <p>
+                            Add these only if you genuinely possess them.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="skill-tags">
+
+                    {% if missing_skills %}
+
+                        {% for skill in missing_skills %}
+
+                            <span class="skill-tag missing-skill">
+                                {{ skill }}
+                            </span>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p class="empty-message">
+                            Great! No required skills are missing.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- Suggestions -->
+        <section class="suggestions-card">
+
+            <div class="suggestions-heading">
+
+                <span class="suggestion-icon">✦</span>
+
+                <div>
+                    <h2>Improvement suggestions</h2>
+
+                    <p>
+                        Recommended actions based on this analysis.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="suggestion-list">
+
+                {% for suggestion in suggestions %}
+
+                    <div class="suggestion-item">
+
+                        <span class="suggestion-number">
+                            {{ loop.index }}
+                        </span>
+
+                        <p>{{ suggestion }}</p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Action Buttons -->
+        <section class="result-actions">
+
+            <a href="{{ url_for('index') }}"
+               class="primary-link">
+
+                Analyze another résumé
+
+            </a>
+
+            <a href="{{ url_for('history') }}"
+               class="secondary-link">
+
+                View analysis history
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            AI Resume Analyzer & Job Matcher
+        </p>
+
+        <p>
+            Built with Python, Flask, NLP and SQLite
+        </p>
+
+    </footer>
+
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+</body>
+
+</html>

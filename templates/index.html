@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Analyze your resume and compare it with a job description.">
+
+    <title>AI Resume Analyzer & Job Matcher</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="{{ url_for('index') }}" class="logo">
+                Resume<span>AI</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="{{ url_for('index') }}" class="active">
+                    Analyzer
+                </a>
+
+                <a href="{{ url_for('history') }}">
+                    History
+                </a>
+
+                                <button type="button"
+                        class="theme-toggle"
+                        id="theme-toggle"
+                        aria-label="Enable dark mode">
+
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text">Dark</span>
+
+                </button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-label">
+                    SMART RÉSUMÉ ANALYSIS
+                </p>
+
+                <h1>
+                    Match your résumé with your
+                    <span>dream job</span>
+                </h1>
+
+                <p class="hero-description">
+                    Upload your résumé and paste a job description
+                    to discover your match score, missing skills and
+                    personalized improvement suggestions.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Analyzer Section -->
+        <section class="analyzer-section">
+
+            <div class="analyzer-card">
+
+                <div class="section-heading">
+
+                    <span class="step-number">01</span>
+
+                    <div>
+                        <h2>Analyze your résumé</h2>
+
+                        <p>
+                            Enter the job details and upload a PDF résumé.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages() %}
+
+                    {% if messages %}
+
+                        <div class="flash-container">
+
+                            {% for message in messages %}
+
+                                <div class="flash-message">
+                                    {{ message }}
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+                <!-- Analysis Form -->
+                <form action="{{ url_for('analyze') }}"
+                      method="POST"
+                      enctype="multipart/form-data"
+                      class="analyzer-form">
+
+                    <div class="form-group">
+
+                        <label for="job_title">
+                            Job title
+                        </label>
+
+                        <input type="text"
+                               id="job_title"
+                               name="job_title"
+                               placeholder="Example: Python Developer"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="resume">
+                            Upload résumé
+                        </label>
+
+                        <label for="resume" class="upload-box">
+
+                            <span class="upload-icon">↑</span>
+
+                            <span class="upload-title">
+                                Choose your résumé PDF
+                            </span>
+
+                            <span class="upload-subtitle"
+                                  id="file-name">
+                                PDF only · Maximum size 5 MB
+                            </span>
+
+                        </label>
+
+                        <input type="file"
+                               id="resume"
+                               name="resume"
+                               accept=".pdf,application/pdf"
+                               required
+                               hidden>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="job_description">
+                            Job description
+                        </label>
+
+                        <textarea id="job_description"
+                                  name="job_description"
+                                  rows="12"
+                                  minlength="30"
+                                  placeholder="Paste the complete job description here..."
+                                  required></textarea>
+
+                        <div class="textarea-footer">
+
+                            <span>
+                                Include responsibilities and required skills
+                                for better results.
+                            </span>
+
+                            <span id="character-count">
+                                0 characters
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="analyze-button"
+                            id="analyze-button">
+
+                        <span>Analyze résumé</span>
+                        <span class="button-arrow">→</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- Information Cards -->
+            <div class="feature-grid">
+
+                <article class="feature-card">
+
+                    <div class="feature-number">01</div>
+
+                    <h3>Match score</h3>
+
+                    <p>
+                        Measures the similarity between your résumé
+                        and the job description.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="feature-number">02</div>
+
+                    <h3>Skill comparison</h3>
+
+                    <p>
+                        Identifies the required skills you have and
+                        highlights the ones that are missing.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="feature-number">03</div>
+
+                    <h3>Smart suggestions</h3>
+
+                    <p>
+                        Provides actionable ways to improve and
+                        tailor your résumé for the role.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            AI Resume Analyzer & Job Matcher
+        </p>
+
+        <p>
+            Built with Python, Flask, NLP and SQLite
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+
+</html>
