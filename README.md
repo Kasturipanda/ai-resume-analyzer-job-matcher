@@ -37,4 +37,5 @@ The overall score combines:
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/ai-resume-analyzer-job-matcher.git
+git clone https://github.com/Kasturipanda/ai-resume-analyzer-job-matcher.git
+```
